@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stage: #090909;
+  --color-panel: #161616;
+  --color-cream: #f4efe6;
+  --color-ink: #16120e;
+  --color-dust: #a39b90;
+  --color-line: #2a2a2a;
+  --color-go: #157a38;
+  --color-on-go: #f7f3ea;
+  --font-display: "Bodoni Moda", "Iowan Old Style", Palatino, serif;
+  --font-sans: Outfit, "Avenir Next", system-ui, sans-serif;
+  --radius-card: 1.15rem;
+  --radius-stage: 1.75rem;
+  --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-border-strong: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --text-title: clamp(2.15rem, 8vw, 3.15rem);
+  --text-title--line-height: 0.95;
+}
+
+@layer base {
+  html {
+    background: var(--color-stage);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-stage);
+    color: var(--color-cream);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.stage-dim {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-stage) 18%, transparent),
+    color-mix(in oklab, var(--color-stage) 42%, transparent) 42%,
+    color-mix(in oklab, var(--color-stage) 58%, transparent)
+  );
+}
+
+.stage-copy {
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.72);
+}
+
+.frame-media {
+  outline: 1px solid rgb(255 255 255 / 0.14);
+  outline-offset: -1px;
+}
+
+.bar-track {
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-cream) 16%, transparent);
+}
+
+.bar-slide {
+  width: 40%;
+  height: 100%;
+  background: var(--color-cream);
+  animation: studio-slide 1.3s ease-in-out infinite;
+}
+
+@keyframes studio-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-slide {
+    animation: none;
+    width: 100%;
+    opacity: 0.7;
+  }
+}
